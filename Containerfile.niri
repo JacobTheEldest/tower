@@ -1,0 +1,49 @@
+###############################################################################
+# HOLDFAST — NIRI VARIANT
+###############################################################################
+# A niri Wayland compositor variant of holdfast built on base-main (no GNOME).
+#
+# Desktop stack:
+#   - niri          (Wayland tiling compositor, COPR yalter/niri)
+#   - greetd        (display manager)
+#   - DankMaterialShell (shell + greeter, COPR avengemedia/danklinux)
+#   - fcitx5        (input method framework)
+#
+# Build:
+#   just build-niri
+#
+# Switch to this image from a running holdfast system:
+#   sudo bootc switch ghcr.io/jacobtheeldest/holdfast:niri
+###############################################################################
+
+# Context stage — identical to the main Containerfile so that common just
+# files, Brewfiles, and ujust recipes are available in both variants.
+FROM scratch AS ctx
+
+COPY build /build
+COPY custom /custom
+# Note: Renovate can automatically update these :latest tags to SHA-256 digests
+COPY --from=ghcr.io/projectbluefin/common:latest /system_files /oci/common
+COPY --from=ghcr.io/ublue-os/brew:latest /system_files /oci/brew
+
+# Base image — Fedora without a desktop environment
+FROM ghcr.io/ublue-os/base-main:latest
+
+### MODIFICATIONS
+# The build runs in two stages:
+#   10-build.sh  — common setup (Brewfiles, ujust, podman.socket, etc.)
+#   15-niri.sh   — niri-specific packages, greetd config, and services
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache \
+    --mount=type=cache,dst=/var/log \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/build/10-build.sh
+
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache \
+    --mount=type=cache,dst=/var/log \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/build/15-niri.sh
+
+### LINTING
+RUN bootc container lint
