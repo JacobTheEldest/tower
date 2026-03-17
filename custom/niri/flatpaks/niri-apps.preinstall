@@ -1,0 +1,51 @@
+# Flatpak pre-install list for the niri variant.
+# These apps are downloaded and installed on first boot after user setup.
+# Format: [Flatpak Preinstall APP_ID]
+#
+# Apps are chosen to be compositor-agnostic — they use XDG portals and
+# work correctly under niri's Wayland implementation.
+
+# Web & Communication
+[Flatpak Preinstall org.mozilla.firefox]
+Branch=stable
+
+# Files & Documents
+[Flatpak Preinstall org.gnome.Nautilus]
+Branch=stable
+
+[Flatpak Preinstall org.gnome.Evince]
+Branch=stable
+
+[Flatpak Preinstall org.gnome.Loupe]
+Branch=stable
+
+[Flatpak Preinstall org.gnome.TextEditor]
+Branch=stable
+
+# Media
+[Flatpak Preinstall com.github.rafostar.Clapper]
+Branch=stable
+
+# Productivity
+[Flatpak Preinstall org.gnome.Calculator]
+Branch=stable
+
+[Flatpak Preinstall org.gnome.clocks]
+Branch=stable
+
+# System Tools
+[Flatpak Preinstall com.github.tchx84.Flatseal]
+Branch=stable
+
+[Flatpak Preinstall io.github.flattool.Warehouse]
+Branch=stable
+
+[Flatpak Preinstall io.missioncenter.MissionCenter]
+Branch=stable
+
+# GTK theme compatibility runtimes
+[Flatpak Preinstall org.gtk.Gtk3theme.adw-gtk3]
+Branch=stable
+
+[Flatpak Preinstall org.gtk.Gtk3theme.adw-gtk3-dark]
+Branch=stable
