@@ -115,6 +115,34 @@ update-greeter:
     sudo dms update-greeter
     echo "Done. Changes will take effect on next login."
 
+# Toggle the holdfast welcome banner shown on login
+[group('Niri')]
+toggle-motd:
+    #!/usr/bin/bash
+    source /usr/lib/ujust/ujust.sh
+    DISABLE_FLAG="${XDG_CONFIG_HOME:-${HOME}/.config}/holdfast/disable-motd"
+    if [[ -f "$DISABLE_FLAG" ]]; then
+        STATUS="disabled"
+    else
+        STATUS="enabled"
+    fi
+    echo "Welcome banner is currently $STATUS."
+    OPTION=$(Choose "Enable" "Disable" "Cancel")
+    case "$OPTION" in
+        "Enable")
+            rm -f "$DISABLE_FLAG"
+            echo "Welcome banner enabled."
+            ;;
+        "Disable")
+            mkdir -p "$(dirname "$DISABLE_FLAG")"
+            touch "$DISABLE_FLAG"
+            echo "Welcome banner disabled."
+            ;;
+        "Cancel")
+            echo "No changes made."
+            ;;
+    esac
+
 # Reinstall the niri variant Flatpaks
 [group('Niri')]
 reinstall-niri-flatpaks:

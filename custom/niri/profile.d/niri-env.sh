@@ -3,8 +3,9 @@
 # Sourced by login shells to ensure correct behaviour for Qt, Electron,
 # Java AWT, and cursor theming under a pure Wayland compositor.
 
-# Qt — prefer native Wayland, disable server-side decorations
+# Qt — use qt6ct for consistent theming, Wayland backend, no server decorations
 export QT_QPA_PLATFORM=wayland
+export QT_QPA_PLATFORMTHEME=qt6ct
 export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 export QT_AUTO_SCREEN_SCALE_FACTOR=1
 
