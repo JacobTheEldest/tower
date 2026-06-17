@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Holdfast — Palette</title>
+<style>
+  :root {
+    --hf-forest:    #1f3d2c;
+    --hf-brass:     #c9a44a;
+    --hf-earth:     #6b4423;
+    --hf-ink:       #14110d;
+    --hf-parchment: #f4ead6;
+    --hf-accent:    #cc5500;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Cantarell", sans-serif;
+    background: var(--hf-ink);
+    color: var(--hf-parchment);
+    padding: 3rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  a { color: var(--hf-accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.01em;
+  }
+  h1 .sub {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--hf-brass);
+    opacity: 0.85;
+    margin-left: 0.5rem;
+  }
+  .intro {
+    color: rgba(244, 234, 214, 0.65);
+    font-size: 0.9rem;
+    margin: 0 0 2.5rem 0;
+    max-width: 65ch;
+  }
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 2.5rem 0 0.25rem 0;
+    border-top: 1px solid rgba(244, 234, 214, 0.08);
+    padding-top: 2rem;
+  }
+  h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  .section-desc {
+    color: rgba(244, 234, 214, 0.55);
+    font-size: 0.85rem;
+    margin: 0 0 1.25rem 0;
+    max-width: 65ch;
+  }
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+  }
+  .swatch {
+    aspect-ratio: 4/5;
+    border-radius: 6px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+  .swatch.bordered { box-shadow: inset 0 0 0 1px rgba(244, 234, 214, 0.08); }
+  .swatch .role { font-weight: 600; margin-bottom: 0.1rem; }
+  .swatch .hex {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.72rem;
+    opacity: 0.78;
+  }
+  pre {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(244, 234, 214, 0.06);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.82rem;
+    overflow-x: auto;
+    margin: 0;
+    color: var(--hf-parchment);
+  }
+  .exports {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .context-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .ctx {
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .ctx .ctx-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+    margin-bottom: 0.75rem;
+  }
+  .ctx-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+  .ctx.dark {
+    background: var(--hf-ink);
+    color: var(--hf-parchment);
+    border: 1px solid var(--hf-forest);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.82rem;
+  }
+  .ctx.light {
+    background: var(--hf-parchment);
+    color: var(--hf-ink);
+    border: 1px solid var(--hf-earth);
+  }
+  .ctx.dark .ctx-label { color: var(--hf-brass); font-family: -apple-system, sans-serif; }
+  .ctx.light .ctx-label { color: var(--hf-earth); }
+  .prompt-host { color: var(--hf-forest); font-weight: 600; }
+  .prompt-path { color: var(--hf-brass); }
+  .prompt-mark { color: var(--hf-accent); }
+  .term-status { color: var(--hf-parchment); opacity: 0.85; }
+  .term-added { color: var(--hf-forest); font-weight: 600; }
+  .term-meta { color: var(--hf-brass); opacity: 0.75; }
+  .footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(244, 234, 214, 0.08);
+    color: rgba(244, 234, 214, 0.5);
+    font-size: 0.8rem;
+    max-width: 65ch;
+  }
+</style>
+</head>
+<body>
+
+<h1>Holdfast &mdash; Palette <span class="sub">six locked hex values</span></h1>
+<p class="intro">Source of truth for every Holdfast brand surface. See <a href="../BRANDING.md">BRANDING.md</a> for the full design language and rules of use.</p>
+
+<h2>Swatches</h2>
+<p class="section-desc">Forest is identity-defining; ink and parchment replace pure black/white; accent is reserved for live signals (one per view).</p>
+<div class="palette">
+  <div class="swatch" style="background:#1f3d2c;color:#f4ead6">
+    <div class="role">Forest</div><div class="hex">#1f3d2c</div>
+  </div>
+  <div class="swatch" style="background:#c9a44a;color:#14110d">
+    <div class="role">Brass</div><div class="hex">#c9a44a</div>
+  </div>
+  <div class="swatch" style="background:#6b4423;color:#f4ead6">
+    <div class="role">Earth</div><div class="hex">#6b4423</div>
+  </div>
+  <div class="swatch bordered" style="background:#14110d;color:#f4ead6">
+    <div class="role">Ink</div><div class="hex">#14110d</div>
+  </div>
+  <div class="swatch" style="background:#f4ead6;color:#14110d">
+    <div class="role">Parchment</div><div class="hex">#f4ead6</div>
+  </div>
+  <div class="swatch" style="background:#cc5500;color:#f4ead6">
+    <div class="role">Accent</div><div class="hex">#cc5500</div>
+  </div>
+</div>
+
+<h2>Code exports</h2>
+<p class="section-desc">Copy-paste for CSS, shell scripts, Plymouth themes, build pipelines.</p>
+<div class="exports">
+<pre>:root {
+  --hf-forest:    #1f3d2c;
+  --hf-brass:     #c9a44a;
+  --hf-earth:     #6b4423;
+  --hf-ink:       #14110d;
+  --hf-parchment: #f4ead6;
+  --hf-accent:    #cc5500;
+}</pre>
+<pre>HF_FOREST="#1f3d2c"
+HF_BRASS="#c9a44a"
+HF_EARTH="#6b4423"
+HF_INK="#14110d"
+HF_PARCHMENT="#f4ead6"
+HF_ACCENT="#cc5500"</pre>
+</div>
+
+<h2>In use</h2>
+<p class="section-desc">The palette applied. Forest carries the brand, brass marks metal and lines, accent draws the eye to one live thing.</p>
+<div class="context-row">
+  <div class="ctx dark">
+    <div class="ctx-label">dark &mdash; terminal</div>
+    <div>
+      <span class="prompt-host">[holdfast]</span> <span class="prompt-path">~/repo</span> <span class="prompt-mark">$</span> jj st<br>
+      <span class="term-status">Working copy&nbsp; (@) :</span> <span class="term-meta">nuqrrmul f0b219ee</span><br>
+      <span class="term-added">A</span> &nbsp;BRANDING.md<br>
+      <span class="term-added">A</span> &nbsp;branding/palette.html<br>
+      <br>
+      <span class="prompt-mark">*</span> <span class="term-status">2 new files in working copy</span>
+    </div>
+  </div>
+  <div class="ctx light">
+    <div class="ctx-label">light &mdash; surface</div>
+    <div class="ctx-title" style="color:var(--hf-forest)">Holdfast</div>
+    <div style="color:var(--hf-earth); font-size: 0.78rem; margin-bottom: 0.75rem; font-style: italic;">a stronghold built on Bluefin DX</div>
+    <div style="color:var(--hf-ink)">
+      Forest <strong style="color:var(--hf-forest)">primary</strong>,
+      brass <strong style="color:var(--hf-brass)">accents</strong>,
+      earth <strong style="color:var(--hf-earth)">secondary type</strong>,
+      and a single <strong style="color:var(--hf-accent)">[ live ]</strong> at a time.
+    </div>
+  </div>
+</div>
+
+<p class="footer">
+  Locked palette. To propose a change, update <a href="../BRANDING.md">BRANDING.md</a> and regenerate this file from the same hex values. Do not introduce hexes outside this set without updating the source of truth.
+</p>
+
+</body>
+</html>
