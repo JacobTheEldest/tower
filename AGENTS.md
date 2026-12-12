@@ -1,4 +1,4 @@
-# Instructions for holdfast bootc Image
+# Instructions for tower bootc Image
 
 ## CRITICAL: GitHub API Usage
 
@@ -73,7 +73,7 @@ Because the base already ships the above, the `COPY --from=ghcr.io/projectbluefi
 
 For tighter change visibility, pin the `FROM` to a digest (`@sha256:…`) so Renovate's PR title shows the exact upstream delta.
 
-### Added by Holdfast (this repo)
+### Added by Tower (this repo)
 
 - **`build/10-build.sh`**: `sshfs`, Ghostty (COPR), set Ghostty as default GNOME terminal, enable `podman.socket`, stage `custom/` files
 - **`build/30-cosmic-desktop.sh`**: Add COSMIC desktop session, optionally remove GNOME (set `REMOVE_GNOME=true` in script)

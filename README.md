@@ -1,11 +1,11 @@
-# Holdfast
+# Tower
 
-Holdfast is a personal Linux distribution based on [Universal Blue](https://universal-blue.org/) and [Bluefin](https://projectbluefin.io). It provides a stable, dependable foundation for development, experimentation, and daily use.
+Tower is a personal Linux distribution based on [Universal Blue](https://universal-blue.org/) and [Bluefin](https://projectbluefin.io). It provides a stable, dependable foundation for development, experimentation, and daily use.
 
 | Variant | Image |
 | --- | --- |
-| Base | `ghcr.io/jacobtheeldest/holdfast:stable` |
-| NVIDIA (open drivers) | `ghcr.io/jacobtheeldest/holdfast-nvidia-open:stable` |
+| Base | `ghcr.io/jacobtheeldest/tower:stable` |
+| NVIDIA (open drivers) | `ghcr.io/jacobtheeldest/tower-nvidia-open:stable` |
 
 ## About this repo
 
@@ -29,7 +29,7 @@ Images are signed with [cosign](https://github.com/sigstore/cosign) on every pus
 Verify a pulled image:
 
 ```bash
-cosign verify --key cosign.pub ghcr.io/jacobtheeldest/holdfast:stable
+cosign verify --key cosign.pub ghcr.io/jacobtheeldest/tower:stable
 ```
 
 SBOM attestation is part of CI [`build.yml`](.github/workflows/build.yml).
@@ -53,7 +53,7 @@ No prebuilt ISO is published from CI — pick one of the two paths below.
       --rm --privileged --pid=host \
       --security-opt label=type:unconfined_t \
       -v /dev:/dev -v /var/lib/containers:/var/lib/containers \
-      ghcr.io/jacobtheeldest/holdfast:stable \
+      ghcr.io/jacobtheeldest/tower:stable \
       bootc install to-disk --wipe /dev/nvme0n1
     ```
 
@@ -80,7 +80,7 @@ Use this when you want Anaconda's guided partitioning/network/user setup.
 ### Rebase from another atomic OS image
 
 ```bash
-sudo bootc switch ghcr.io/jacobtheeldest/holdfast:stable
+sudo bootc switch ghcr.io/jacobtheeldest/tower:stable
 sudo systemctl reboot
 ```
 
@@ -133,18 +133,18 @@ Automatic updates are handled by [uupd](https://github.com/ublue-os/uupd). It ru
     1. [Option 1] Build locally
 
         ```bash
-        podman build -t holdfast:testing .
+        podman build -t tower:testing .
         
         # Add `--pull` to refresh the base image and/or `--no-cache` to rebuild every layer
-        podman build --pull --no-cache -t holdfast:testing .
+        podman build --pull --no-cache -t tower:testing .
 
         # Copy the locally built image into root storage
         sudo podman image scp \
-        $(id -un)@localhost::localhost/holdfast:testing \
+        $(id -un)@localhost::localhost/tower:testing \
         root@localhost::
         
         # Verify the image landed
-        sudo podman images localhost/holdfast
+        sudo podman images localhost/tower
         ```
 
     1. [Option 2] Build in CI
@@ -161,7 +161,7 @@ Automatic updates are handled by [uupd](https://github.com/ublue-os/uupd). It ru
         gh run view <run_id>
 
         # find image tag for your PR build. (e.g. pr-101.2)
-        skopeo list-tags docker://ghcr.io/jacobtheeldest/holdfast
+        skopeo list-tags docker://ghcr.io/jacobtheeldest/tower
         ```
 
 1. Pin the current known-good deployment **before** switching.
@@ -177,10 +177,10 @@ Automatic updates are handled by [uupd](https://github.com/ublue-os/uupd). It ru
 
     ```bash
     # If building locally:
-    sudo bootc switch --transport containers-storage localhost/holdfast:testing
+    sudo bootc switch --transport containers-storage localhost/tower:testing
 
     # If pulling from GHCR:
-    sudo bootc switch ghcr.io/jacobtheeldest/holdfast:pr-101.2
+    sudo bootc switch ghcr.io/jacobtheeldest/tower:pr-101.2
 
     # Confirm it's staged and the pinned image is intact
     sudo bootc status
@@ -249,7 +249,7 @@ Automatic updates are handled by [uupd](https://github.com/ublue-os/uupd). It ru
 
 ### Syncing Upstream Template
 
-Holdfast tracks [`projectbluefin/finpilot`](https://github.com/projectbluefin/finpilot) as `upstream`. To pull in template changes:
+Tower tracks [`projectbluefin/finpilot`](https://github.com/projectbluefin/finpilot) as `upstream`. To pull in template changes:
 
 ```bash
 jj git fetch --remote upstream                          # Fetch upstream commits

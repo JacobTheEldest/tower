@@ -1,6 +1,6 @@
 # Build Scripts
 
-Scripts for building the Holdfast container image, referenced by the [`Containerfile`](../Containerfile) during `podman build`.
+Scripts for building the Tower container image, referenced by the [`Containerfile`](../Containerfile) during `podman build`.
 
 ## Layout
 

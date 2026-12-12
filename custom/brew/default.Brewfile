@@ -1,5 +1,5 @@
-# Default Brewfile for holdfast
-# Always-installed CLI tools for any holdfast machine.
+# Default Brewfile for tower
+# Always-installed CLI tools for any tower machine.
 
 # Modern CLI tools
 brew "bat"          # cat with syntax highlighting

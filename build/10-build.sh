@@ -93,7 +93,7 @@ done
 # inherited by the spawned cosmic-greeter-start process and the user
 # session. The drop-in with this env var is installed by
 # build/30-cosmic-desktop.sh at:
-#   build/helpers/cosmic-greeter.service.d/10-holdfast-restart.conf
+#   build/helpers/cosmic-greeter.service.d/10-tower-restart.conf
 # Confirmed working on Fedora COSMIC Atomic (Ryzen 7 7840U) and our
 # AMD 780M. See:
 #   https://www.reddit.com/r/Fedora/comments/1vhwa1h/
