@@ -8,7 +8,7 @@ set -euxo pipefail
 
 # Stage the per-Brewfile tap list in a tempfile so the validator doesn't
 # litter the repo root when run locally.
-taps_file="$(mktemp -t holdfast-taps.XXXXXX.Brewfile)"
+taps_file="$(mktemp -t tower-taps.XXXXXX.Brewfile)"
 trap 'rm -f "$taps_file"' EXIT
 
 echo "Validating Brewfiles in custom/brew/ directory..."

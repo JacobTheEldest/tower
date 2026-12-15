@@ -1,5 +1,5 @@
 ###############################################################################
-# Holdfast Containerfile
+# Tower Containerfile
 ###############################################################################
 # Multi-stage build following the Bluefin pattern: a `ctx` scratch stage that
 # assembles local files (and optional OCI imports), then the final stage based

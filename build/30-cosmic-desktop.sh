@@ -110,8 +110,8 @@ if [[ "$REMOVE_GNOME" == "true" ]]; then
   # invoke cosmic-comp and are subject to the same crash.
   for unit in cosmic-greeter.service cosmic-greeter-daemon.service; do
     install -D -m 0644 \
-      /ctx/build/helpers/cosmic-greeter.service.d/10-holdfast-restart.conf \
-      "/usr/lib/systemd/system/${unit}.d/10-holdfast-restart.conf"
+      /ctx/build/helpers/cosmic-greeter.service.d/10-tower-restart.conf \
+      "/usr/lib/systemd/system/${unit}.d/10-tower-restart.conf"
   done
 
   echo "::endgroup::"
