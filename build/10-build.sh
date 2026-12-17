@@ -53,11 +53,11 @@ exec-arg=''
 EOF
 dconf update
 
-# Add homebrew-sourced tools to system PATH for non-interactive sessions
-mkdir -p /usr/etc/environment.d/
-cat > /usr/etc/environment.d/system-path.conf << 'EOF'
-# Mirrors the linuxbrew + system base paths from /usr/etc/profile.d/brew.sh
-PATH=/home/linuxbrew/.linuxbrew/sbin:/home/linuxbrew/.linuxbrew/bin:/usr/local/sbin:/usr/local/bin:/usr/bin
+# Expose Homebrew to services started by the systemd user manager.
+# Login shells get Homebrew from Bluefin's profile.d/brew.sh.
+mkdir -p /usr/lib/environment.d/
+cat > /usr/lib/environment.d/10-tower-homebrew.conf << 'EOF'
+PATH=${PATH}:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin
 EOF
 
 # Mask unreliable AMD eDP self-refresh modes on Phoenix/RDNA 3 iGPUs
