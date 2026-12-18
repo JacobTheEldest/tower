@@ -53,6 +53,13 @@ exec-arg=''
 EOF
 dconf update
 
+# Expose Homebrew to services started by the systemd user manager.
+# Login shells get Homebrew from Bluefin's profile.d/brew.sh.
+mkdir -p /usr/lib/environment.d/
+cat > /usr/lib/environment.d/10-tower-homebrew.conf << 'EOF'
+PATH=${PATH}:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin
+EOF
+
 # Mask unreliable AMD eDP self-refresh modes on Phoenix/RDNA 3 iGPUs
 # (e.g. Framework 13 780M) via amdgpu.dcdebugmask=0x610:
 #   0x010 PSR          — masked: DMCUB firmware hang that freezes the desktop
